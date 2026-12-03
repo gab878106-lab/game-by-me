@@ -3,6 +3,8 @@ var html =  '<!DOCTYPE html>'+
 '<head>'+
 '<meta charset="UTF-8">'+
 '<meta name="viewport" content="width=device-width, initial-scale=1.0">'+
+'<meta name="theme-color" content="#07080e">'+
+'<meta name="description" content="SKALA, un jeu de gestion et de simulation inspire des salles de controle industrielles.">'+
 '<title id="pageTitle">SKALA · MW Clicker</title>'+
 ''+
 '<!-- Supabase -->'+
@@ -1593,6 +1595,7 @@ var html =  '<!DOCTYPE html>'+
 '</head>'+
 ''+
 '<body>'+
+'<noscript><div style="max-width:600px;margin:40px auto;padding:24px;border:1px solid #8174ff;border-radius:16px;background:#10111c;color:#fff;font-family:Arial,sans-serif;">JavaScript est necessaire pour jouer a SKALA · MW Clicker.</div></noscript>'+
 ''+
 '<!-- ================= AUTH ================= -->'+
 ''+
@@ -1894,7 +1897,7 @@ var html =  '<!DOCTYPE html>'+
 '            <div class="header-pill language-pill">'+
 '                🌐'+
 ''+
-'                <select id="languageSelect">'+
+'                <select id="languageSelect" aria-label="Langue">'+
 ''+
 '                    <option value="fr">Français</option>'+
 '                    <option value="en">English</option>'+
@@ -4125,8 +4128,9 @@ var html =  '<!DOCTYPE html>'+
 ''+
 'async function adminGiveMoney(playerId){'+
 ''+
-'console.log("=== ADMIN MONEY ===");'+
-'console.log("playerId =", playerId);'+
+'if(!confirm("Ajouter 1 000 000 a ce joueur ?")){'+
+'    return;'+
+'}'+
 ''+
 'const amount = 1000000;'+
 ''+
@@ -4135,16 +4139,12 @@ var html =  '<!DOCTYPE html>'+
 '    amount: amount'+
 '};'+
 ''+
-'console.log("RPC params =", params);'+
-''+
 'const { data, error } ='+
 '    await supabaseClient.rpc('+
 '        "admin_give_money",'+
 '        params'+
 '    );'+
 ''+
-'console.log("RPC data =", data);'+
-'console.log("RPC error =", error);'+
 ''+
 'if(error){'+
 ''+
